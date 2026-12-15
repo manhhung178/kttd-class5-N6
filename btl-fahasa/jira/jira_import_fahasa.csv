@@ -1,0 +1,1107 @@
+﻿Issue Id,Parent Id,Issue Type,Summary,Description,Priority,Labels,Labels
+1,,Epic,FHS-M00 Quản lý dự án kiểm thử,"Lập kế hoạch, theo dõi tiến độ và bàn giao BTL kiểm thử website fahasa.com (INT1401)",Medium,,
+2,1,Task,Lập kế hoạch & phạm vi kiểm thử,"Xác định 6 phân hệ, môi trường, công cụ, phân công",High,quan-ly,
+3,1,Task,Thiết kế ca kiểm thử (Test Report v0.2),95 ca kiểm thử trong file TestReport_Fahasa_v0.2.xlsx,High,quan-ly,
+4,1,Task,Viết script tự động Selenium + pytest,Thư mục automation/ trên GitHub; cập nhật locators.py theo giao diện thật,High,quan-ly,
+5,1,Task,Thực thi kiểm thử & ghi kết quả,"Chạy tay + chạy tự động, điền Actual Result, Pass/Fail",High,quan-ly,
+6,1,Task,Lập Defect Log & kết luận,Ghi bug vào Jira (Issue type Bug) và sheet Test Report,High,quan-ly,
+7,1,Task,Hủy toàn bộ đơn hàng test trên Fahasa,Bắt buộc nếu đã chạy với FHS_ALLOW_CREATE_ORDER=1,High,quan-ly,
+8,1,Task,Đưa code + tài liệu lên GitHub (public),Repo fahasa-testing,High,quan-ly,
+9,1,Task,Làm slide & tập thuyết trình,Slide báo cáo BTL,High,quan-ly,
+10,,Epic,FHS-M01 Quản lý Tài khoản & Xác thực,"Kiểm tra Đăng ký bằng SĐT + OTP, Đăng nhập SĐT/Email, Quên mật khẩu, Thông tin tài khoản, Sổ địa chỉ và Đăng xuất
+Tiền điều kiện: Truy cập được fahasa.com; có SIM nhận OTP để tạo tài khoản test
+Phụ trách: Thành viên 1",Medium,,
+11,10,Task,[FHS_REG_01] Đăng ký bằng SĐT thành công,"*Mã TC:* FHS_REG_01
+*Mô tả:* Đăng ký tài khoản mới với SĐT hợp lệ và mã OTP đúng
+
+*Các bước:*
+1. Mở https://www.fahasa.com
+2. Bấm icon Tài khoản trên Header -> tab 'Đăng ký'
+3. Nhập SĐT: '0912345678' -> bấm 'Gửi mã'
+4. Nhập mã OTP nhận qua SMS
+5. Nhập Mật khẩu: 'Fhs@2026'
+6. Bấm 'Đăng ký'
+
+*Dữ liệu:* SĐT: 0912345678, OTP: mã SMS thật, Pass: Fhs@2026
+*Kết quả mong đợi:* Tạo tài khoản thành công, tự động đăng nhập, Header hiển thị tên/tài khoản người dùng
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+12,10,Task,[FHS_REG_02] Đăng ký SĐT đã tồn tại,"*Mã TC:* FHS_REG_02
+*Mô tả:* Đăng ký với SĐT đã có tài khoản
+
+*Các bước:*
+1. Mở tab 'Đăng ký'
+2. Nhập SĐT đã đăng ký: '0912345678'
+3. Bấm 'Gửi mã'
+
+*Dữ liệu:* SĐT đã tồn tại
+*Kết quả mong đợi:* Hệ thống báo SĐT đã được đăng ký, gợi ý chuyển sang Đăng nhập / Quên mật khẩu, không gửi OTP
+*Phụ thuộc:* FHS_REG_01
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+13,10,Task,[FHS_REG_03] Đăng ký SĐT sai định dạng,"*Mã TC:* FHS_REG_03
+*Mô tả:* Nhập SĐT thiếu số hoặc chứa ký tự chữ
+
+*Các bước:*
+1. Mở tab 'Đăng ký'
+2. Nhập SĐT: '09123' và lần 2: '09abc45678'
+3. Bấm 'Gửi mã'
+
+*Dữ liệu:* SĐT: 09123 / 09abc45678
+*Kết quả mong đợi:* Báo lỗi 'Số điện thoại không hợp lệ', nút 'Gửi mã' không gửi OTP
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+14,10,Task,[FHS_REG_04] Nhập sai mã OTP,"*Mã TC:* FHS_REG_04
+*Mô tả:* Nhập mã OTP không khớp mã đã gửi
+
+*Các bước:*
+1. Nhập SĐT hợp lệ chưa đăng ký -> 'Gửi mã'
+2. Nhập OTP sai: '000000'
+3. Bấm 'Đăng ký'
+
+*Dữ liệu:* OTP: 000000
+*Kết quả mong đợi:* Báo lỗi mã xác nhận không đúng, không tạo tài khoản
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+15,10,Task,[FHS_REG_05] Gửi lại OTP,"*Mã TC:* FHS_REG_05
+*Mô tả:* Kiểm tra bộ đếm thời gian và chức năng gửi lại mã
+
+*Các bước:*
+1. Bấm 'Gửi mã'
+2. Quan sát đồng hồ đếm ngược
+3. Bấm 'Gửi lại' khi hết thời gian
+
+*Dữ liệu:* SĐT hợp lệ
+*Kết quả mong đợi:* Nút 'Gửi lại' bị khóa khi đang đếm ngược; sau khi hết giờ gửi được mã mới, mã cũ hết hiệu lực
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+16,10,Task,[FHS_REG_06] Mật khẩu dưới 6 ký tự,"*Mã TC:* FHS_REG_06
+*Mô tả:* Kiểm tra ràng buộc độ dài mật khẩu
+
+*Các bước:*
+1. Nhập SĐT + OTP hợp lệ
+2. Nhập Mật khẩu: '123'
+3. Bấm 'Đăng ký'
+
+*Dữ liệu:* Pass: 123
+*Kết quả mong đợi:* Hiển thị cảnh báo độ dài mật khẩu tối thiểu, giữ nguyên dữ liệu đã nhập
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+17,10,Task,[FHS_REG_07] Đăng ký bỏ trống trường,"*Mã TC:* FHS_REG_07
+*Mô tả:* Để trống tất cả trường bắt buộc
+
+*Các bước:*
+1. Mở tab 'Đăng ký'
+2. Không nhập gì, bấm 'Đăng ký'
+
+*Dữ liệu:* Tất cả trường rỗng
+*Kết quả mong đợi:* Nút Đăng ký bị vô hiệu hoặc báo lỗi bắt buộc nhập tại từng trường
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+18,10,Task,[FHS_LOG_01] Đăng nhập bằng SĐT thành công,"*Mã TC:* FHS_LOG_01
+*Mô tả:* Đăng nhập với SĐT và mật khẩu đúng
+
+*Các bước:*
+1. Bấm icon Tài khoản -> tab 'Đăng nhập'
+2. Nhập SĐT: '0912345678'
+3. Nhập Mật khẩu: 'Fhs@2026'
+4. Bấm 'Đăng nhập'
+
+*Dữ liệu:* SĐT & Pass đúng
+*Kết quả mong đợi:* Đăng nhập thành công, Header hiển thị tài khoản, giỏ hàng đồng bộ
+*Phụ thuộc:* FHS_REG_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M01,auto
+19,10,Task,[FHS_LOG_02] Đăng nhập bằng Email,"*Mã TC:* FHS_LOG_02
+*Mô tả:* Đăng nhập bằng email đã liên kết tài khoản
+
+*Các bước:*
+1. Tab 'Đăng nhập'
+2. Nhập Email: 'nhom.test@gmail.com'
+3. Nhập mật khẩu đúng -> 'Đăng nhập'
+
+*Dữ liệu:* Email & Pass đúng
+*Kết quả mong đợi:* Đăng nhập thành công như khi dùng SĐT
+*Phụ thuộc:* FHS_PRF_01
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+20,10,Task,[FHS_LOG_03] Đăng nhập sai mật khẩu,"*Mã TC:* FHS_LOG_03
+*Mô tả:* Nhập đúng SĐT nhưng sai mật khẩu
+
+*Các bước:*
+1. Tab 'Đăng nhập'
+2. Nhập SĐT đúng, Mật khẩu: 'SaiPass123'
+3. Bấm 'Đăng nhập'
+
+*Dữ liệu:* Pass sai
+*Kết quả mong đợi:* Báo lỗi thông tin đăng nhập không chính xác, không lộ việc SĐT có tồn tại hay không
+*Phụ thuộc:* FHS_REG_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M01,auto
+21,10,Task,[FHS_LOG_04] Đăng nhập tài khoản không tồn tại,"*Mã TC:* FHS_LOG_04
+*Mô tả:* Nhập SĐT chưa đăng ký
+
+*Các bước:*
+1. Tab 'Đăng nhập'
+2. Nhập SĐT: '0999999999', mật khẩu bất kỳ
+3. Bấm 'Đăng nhập'
+
+*Dữ liệu:* SĐT chưa đăng ký
+*Kết quả mong đợi:* Báo lỗi tài khoản/mật khẩu không đúng
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M01,auto
+22,10,Task,[FHS_LOG_05] Đăng nhập bỏ trống,"*Mã TC:* FHS_LOG_05
+*Mô tả:* Để trống SĐT/Email và mật khẩu
+
+*Các bước:*
+1. Tab 'Đăng nhập'
+2. Không nhập gì, bấm 'Đăng nhập'
+
+*Dữ liệu:* Rỗng
+*Kết quả mong đợi:* Nút Đăng nhập bị vô hiệu hoặc báo lỗi bắt buộc nhập
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M01,auto
+23,10,Task,[FHS_LOG_06] Đăng nhập kiểm tra SQL Injection,"*Mã TC:* FHS_LOG_06
+*Mô tả:* Nhập chuỗi SQLi tại ô SĐT/Email
+
+*Các bước:*
+1. Tab 'Đăng nhập'
+2. Nhập: ""' OR '1'='1' --""
+3. Nhập mật khẩu bất kỳ -> 'Đăng nhập'
+
+*Dữ liệu:* Chuỗi SQL Injection
+*Kết quả mong đợi:* Không bị bypass đăng nhập, không lộ thông báo lỗi CSDL
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M01,auto
+24,10,Task,[FHS_LOG_07] Ẩn/hiện mật khẩu,"*Mã TC:* FHS_LOG_07
+*Mô tả:* Bấm nút 'Hiện' tại ô mật khẩu
+
+*Các bước:*
+1. Nhập mật khẩu
+2. Bấm 'Hiện' rồi bấm 'Ẩn'
+
+*Dữ liệu:* Pass: Fhs@2026
+*Kết quả mong đợi:* Mật khẩu chuyển giữa dạng ký tự rõ và dạng dấu chấm đúng trạng thái
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M01,auto
+25,10,Task,[FHS_LOG_08] Chống đăng nhập sai nhiều lần,"*Mã TC:* FHS_LOG_08
+*Mô tả:* Đăng nhập sai mật khẩu liên tiếp 5 lần
+
+*Các bước:*
+1. Đăng nhập sai mật khẩu 5 lần liên tiếp cùng tài khoản
+
+*Dữ liệu:* 5 lần sai pass
+*Kết quả mong đợi:* Hệ thống yêu cầu captcha hoặc tạm khóa đăng nhập trong một khoảng thời gian
+*Phụ thuộc:* FHS_REG_01
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+26,10,Task,[FHS_FGP_01] Khôi phục mật khẩu qua OTP,"*Mã TC:* FHS_FGP_01
+*Mô tả:* Lấy lại mật khẩu bằng SĐT đã đăng ký
+
+*Các bước:*
+1. Tab 'Đăng nhập' -> 'Quên mật khẩu?'
+2. Nhập SĐT: '0912345678' -> 'Gửi mã'
+3. Nhập OTP và mật khẩu mới: 'Fhs@2027'
+4. Bấm 'Xác nhận'
+
+*Dữ liệu:* SĐT tồn tại, Pass mới: Fhs@2027
+*Kết quả mong đợi:* Đổi mật khẩu thành công, đăng nhập được bằng mật khẩu mới, mật khẩu cũ bị từ chối
+*Phụ thuộc:* FHS_REG_01
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+27,10,Task,[FHS_PRF_01] Cập nhật thông tin tài khoản,"*Mã TC:* FHS_PRF_01
+*Mô tả:* Sửa Họ tên, Email, Giới tính, Ngày sinh
+
+*Các bước:*
+1. Đăng nhập -> 'Thông tin tài khoản'
+2. Sửa Họ: 'Nguyễn', Tên: 'Văn A', Email: 'nhom.test@gmail.com', Ngày sinh: 01/01/2005
+3. Bấm 'Lưu thay đổi'
+
+*Dữ liệu:* Thông tin cá nhân hợp lệ
+*Kết quả mong đợi:* Lưu thành công, tải lại trang vẫn hiển thị thông tin mới
+*Phụ thuộc:* FHS_LOG_01
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+28,10,Task,[FHS_PRF_02] Thêm sổ địa chỉ,"*Mã TC:* FHS_PRF_02
+*Mô tả:* Thêm địa chỉ nhận hàng mới
+
+*Các bước:*
+1. Vào 'Sổ địa chỉ' -> 'Thêm địa chỉ mới'
+2. Nhập: Hà Nội, Q. Hoàng Mai, P. Đại Kim, Số 1 Nghiêm Xuân Yêm
+3. Tích 'Đặt làm mặc định' -> 'Lưu'
+
+*Dữ liệu:* Địa chỉ nhận hàng đầy đủ
+*Kết quả mong đợi:* Địa chỉ xuất hiện trong danh sách và được đánh dấu mặc định
+*Phụ thuộc:* FHS_LOG_01
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+29,10,Task,[FHS_PRF_03] Đổi mật khẩu,"*Mã TC:* FHS_PRF_03
+*Mô tả:* Đổi mật khẩu khi nhập đúng mật khẩu hiện tại
+
+*Các bước:*
+1. 'Thông tin tài khoản' -> tích 'Đổi mật khẩu'
+2. Mật khẩu hiện tại: 'Fhs@2026'
+3. Mật khẩu mới & Nhập lại: 'Fhs@2028'
+4. Bấm 'Lưu thay đổi'
+
+*Dữ liệu:* Pass cũ đúng, pass mới khớp
+*Kết quả mong đợi:* Đổi mật khẩu thành công; nhập sai mật khẩu cũ thì phải báo lỗi
+*Phụ thuộc:* FHS_LOG_01
+*Hình thức:* Chạy tay",Medium,FHS-M01,manual
+30,10,Task,[FHS_LGO_01] Đăng xuất,"*Mã TC:* FHS_LGO_01
+*Mô tả:* Đăng xuất khỏi tài khoản
+
+*Các bước:*
+1. Di chuột vào icon Tài khoản
+2. Chọn 'Thoát tài khoản'
+
+*Dữ liệu:* Phiên đăng nhập
+*Kết quả mong đợi:* Xóa phiên, Header trở về 'Đăng nhập / Đăng ký'; bấm Back không vào lại được trang tài khoản
+*Phụ thuộc:* FHS_LOG_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M01,auto
+31,,Epic,"FHS-M02 Danh mục, Tìm kiếm & Đánh giá sản phẩm","Kiểm tra menu danh mục, Flash Sale, tìm kiếm (có dấu/không dấu/tác giả), bộ lọc giá/nhà cung cấp, sắp xếp, chi tiết sản phẩm và đánh giá
+Tiền điều kiện: Danh mục sản phẩm thật trên fahasa.com
+Phụ trách: Thành viên 2",Medium,,
+32,31,Task,[FHS_CAT_01] Danh mục Sách Trong Nước,"*Mã TC:* FHS_CAT_01
+*Mô tả:* Điều hướng danh mục Sách Trong Nước > Văn Học
+
+*Các bước:*
+1. Di chuột vào icon Danh mục trên Header
+2. Chọn 'Sách Trong Nước' -> 'Văn Học'
+
+*Dữ liệu:* Danh mục Văn Học
+*Kết quả mong đợi:* Hiển thị danh sách sách văn học có ảnh bìa, giá bán, giá gốc gạch ngang, % giảm
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M02,auto
+33,31,Task,[FHS_CAT_02] Danh mục Foreign Books,"*Mã TC:* FHS_CAT_02
+*Mô tả:* Điều hướng danh mục sách ngoại văn
+
+*Các bước:*
+1. Mở menu Danh mục
+2. Chọn 'Foreign Books'
+
+*Dữ liệu:* Danh mục Foreign Books
+*Kết quả mong đợi:* Hiển thị đúng sách ngoại văn, tên sách và mô tả hiển thị không lỗi font
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M02,manual
+34,31,Task,[FHS_CAT_03] Danh mục VPP - Dụng cụ học sinh,"*Mã TC:* FHS_CAT_03
+*Mô tả:* Kiểm tra danh mục ngoài sách
+
+*Các bước:*
+1. Mở menu Danh mục
+2. Chọn 'VPP - Dụng Cụ Học Sinh'
+
+*Dữ liệu:* Danh mục VPP
+*Kết quả mong đợi:* Chỉ hiển thị sản phẩm văn phòng phẩm, không lẫn sách
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M02,manual
+35,31,Task,[FHS_CAT_04] Trang Flash Sale,"*Mã TC:* FHS_CAT_04
+*Mô tả:* Kiểm tra trang Flash Sale và đồng hồ đếm ngược
+
+*Các bước:*
+1. Từ trang chủ bấm khối 'Flash Sale' -> 'Xem tất cả'
+2. Quan sát đồng hồ, thanh 'Đã bán'
+
+*Dữ liệu:* Khung giờ Flash Sale hiện tại
+*Kết quả mong đợi:* Đồng hồ đếm ngược chạy đúng, giá Flash Sale thấp hơn giá thường, thanh số lượng đã bán hiển thị
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M02,auto
+36,31,Task,[FHS_CAT_05] Phân trang danh mục,"*Mã TC:* FHS_CAT_05
+*Mô tả:* Chuyển trang trong danh mục có nhiều sản phẩm
+
+*Các bước:*
+1. Vào danh mục 'Văn Học'
+2. Cuộn cuối trang, bấm trang 2
+
+*Dữ liệu:* Trang 2
+*Kết quả mong đợi:* Tải đúng trang 2, không lặp sản phẩm của trang 1
+*Phụ thuộc:* FHS_CAT_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M02,auto
+37,31,Task,[FHS_SCH_01] Tìm kiếm đúng tên sách,"*Mã TC:* FHS_SCH_01
+*Mô tả:* Tìm sách theo tên chính xác
+
+*Các bước:*
+1. Nhập ô tìm kiếm: 'Nhà Giả Kim'
+2. Nhấn Enter
+
+*Dữ liệu:* Từ khóa: Nhà Giả Kim
+*Kết quả mong đợi:* Kết quả đầu tiên là sách 'Nhà Giả Kim' kèm tác giả và giá bán
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M02,auto
+38,31,Task,[FHS_SCH_02] Tìm kiếm không dấu,"*Mã TC:* FHS_SCH_02
+*Mô tả:* Tìm sách bằng tiếng Việt không dấu
+
+*Các bước:*
+1. Nhập ô tìm kiếm: 'nha gia kim'
+2. Nhấn Enter
+
+*Dữ liệu:* Từ khóa: nha gia kim
+*Kết quả mong đợi:* Trả về kết quả tương đương khi tìm có dấu
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M02,auto
+39,31,Task,[FHS_SCH_03] Tìm kiếm theo tác giả,"*Mã TC:* FHS_SCH_03
+*Mô tả:* Tìm sách bằng tên tác giả
+
+*Các bước:*
+1. Nhập ô tìm kiếm: 'Nguyễn Nhật Ánh'
+2. Nhấn Enter
+
+*Dữ liệu:* Từ khóa: Nguyễn Nhật Ánh
+*Kết quả mong đợi:* Hiển thị các sách của tác giả Nguyễn Nhật Ánh
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M02,auto
+40,31,Task,[FHS_SCH_04] Gợi ý tìm kiếm tức thì,"*Mã TC:* FHS_SCH_04
+*Mô tả:* Kiểm tra dropdown gợi ý khi gõ
+
+*Các bước:*
+1. Bấm ô tìm kiếm
+2. Gõ nhanh liên tục: 'doraemon'
+
+*Dữ liệu:* Từ khóa: doraemon
+*Kết quả mong đợi:* Dropdown gợi ý sản phẩm/từ khóa xuất hiện kịp thời, không giật, đúng với chuỗi cuối cùng
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M02,manual
+41,31,Task,[FHS_SCH_05] Tìm kiếm không có kết quả,"*Mã TC:* FHS_SCH_05
+*Mô tả:* Tìm từ khóa vô nghĩa
+
+*Các bước:*
+1. Nhập: 'xyzqwe999'
+2. Nhấn Enter
+
+*Dữ liệu:* Từ khóa vô nghĩa
+*Kết quả mong đợi:* Thông báo không tìm thấy sản phẩm phù hợp, không lỗi trang
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M02,auto
+42,31,Task,[FHS_SCH_06] Tìm kiếm chứa mã script,"*Mã TC:* FHS_SCH_06
+*Mô tả:* Kiểm tra XSS tại ô tìm kiếm
+
+*Các bước:*
+1. Nhập: '<script>alert(1)</script>'
+2. Nhấn Enter
+
+*Dữ liệu:* Chuỗi script
+*Kết quả mong đợi:* Chuỗi được mã hóa khi hiển thị, không bật hộp thoại alert, không lỗi 500
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M02,auto
+43,31,Task,[FHS_FLT_01] Lọc theo khoảng giá,"*Mã TC:* FHS_FLT_01
+*Mô tả:* Lọc sản phẩm giá 150.000đ - 300.000đ
+
+*Các bước:*
+1. Vào danh mục 'Văn Học'
+2. Tại bộ lọc 'Giá', chọn '150,000đ - 300,000đ'
+
+*Dữ liệu:* Khoảng giá 150k - 300k
+*Kết quả mong đợi:* Tất cả sản phẩm hiển thị có giá bán trong khoảng đã chọn
+*Phụ thuộc:* FHS_CAT_01
+*Hình thức:* Chạy tay",Medium,FHS-M02,manual
+44,31,Task,[FHS_FLT_02] Lọc theo Nhà cung cấp,"*Mã TC:* FHS_FLT_02
+*Mô tả:* Lọc sách theo nhà cung cấp Nhã Nam
+
+*Các bước:*
+1. Vào danh mục 'Văn Học'
+2. Tại bộ lọc 'Nhà cung cấp', chọn 'Nhã Nam'
+
+*Dữ liệu:* Nhà cung cấp: Nhã Nam
+*Kết quả mong đợi:* Chỉ hiển thị sách của Nhã Nam; số lượng kết quả cập nhật
+*Phụ thuộc:* FHS_CAT_01
+*Hình thức:* Chạy tay",Medium,FHS-M02,manual
+45,31,Task,[FHS_FLT_03] Kết hợp nhiều bộ lọc và bỏ lọc,"*Mã TC:* FHS_FLT_03
+*Mô tả:* Kết hợp lọc giá + nhà cung cấp, sau đó bỏ lọc
+
+*Các bước:*
+1. Chọn lọc giá 150k-300k và 'Nhã Nam'
+2. Bấm 'Bỏ chọn tất cả'
+
+*Dữ liệu:* 2 bộ lọc
+*Kết quả mong đợi:* Kết quả thỏa đồng thời 2 điều kiện; bỏ lọc trả về danh sách ban đầu
+*Phụ thuộc:* FHS_FLT_01
+*Hình thức:* Chạy tay",Medium,FHS-M02,manual
+46,31,Task,[FHS_SRT_01] Sắp xếp theo giá,"*Mã TC:* FHS_SRT_01
+*Mô tả:* Sắp xếp giá tăng dần / giảm dần
+
+*Các bước:*
+1. Vào danh mục 'Văn Học'
+2. Ô 'Sắp xếp theo' chọn 'Giá: thấp -> cao', sau đó 'Giá: cao -> thấp'
+
+*Dữ liệu:* Sort theo giá
+*Kết quả mong đợi:* Thứ tự giá đúng chiều đã chọn trên toàn trang
+*Phụ thuộc:* FHS_CAT_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M02,auto
+47,31,Task,[FHS_DET_01] Xem chi tiết sản phẩm,"*Mã TC:* FHS_DET_01
+*Mô tả:* Mở trang chi tiết một cuốn sách
+
+*Các bước:*
+1. Bấm vào sách 'Nhà Giả Kim'
+2. Kiểm tra thông tin
+
+*Dữ liệu:* Sách: Nhà Giả Kim
+*Kết quả mong đợi:* Hiển thị ảnh bìa (phóng to được), Nhà cung cấp, Tác giả, NXB, Hình thức bìa, giá, nút 'Thêm vào giỏ hàng' và 'Mua ngay', thông tin chi tiết và mô tả
+*Phụ thuộc:* FHS_SCH_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M02,auto
+48,31,Task,[FHS_DET_02] Sản phẩm hết hàng,"*Mã TC:* FHS_DET_02
+*Mô tả:* Kiểm tra hiển thị sản phẩm tạm hết hàng
+
+*Các bước:*
+1. Mở trang chi tiết một sản phẩm có nhãn 'Hết hàng'
+2. Kiểm tra các nút mua
+
+*Dữ liệu:* Sản phẩm hết hàng
+*Kết quả mong đợi:* Hiển thị trạng thái hết hàng, không thể thêm vào giỏ
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M02,manual
+49,31,Task,[FHS_REV_01] Viết đánh giá sản phẩm,"*Mã TC:* FHS_REV_01
+*Mô tả:* Gửi nhận xét 5 sao cho sách
+
+*Các bước:*
+1. Đăng nhập
+2. Tại trang chi tiết, mục 'Đánh giá sản phẩm' bấm 'Viết đánh giá'
+3. Chọn 5 sao, nhập nội dung -> 'Gửi nhận xét'
+4. Lặp lại khi chưa đăng nhập
+
+*Dữ liệu:* 5 sao + nội dung
+*Kết quả mong đợi:* Đã đăng nhập: gửi thành công (có thể chờ duyệt); chưa đăng nhập: yêu cầu đăng nhập
+*Phụ thuộc:* FHS_LOG_01
+*Hình thức:* Chạy tay",Medium,FHS-M02,manual
+50,,Epic,FHS-M03 Giỏ hàng & Khuyến mãi,"Kiểm tra thêm vào giỏ, mua ngay, cập nhật/xóa sản phẩm, chọn sản phẩm thanh toán, mã giảm giá và Freeship
+Tiền điều kiện: Có sản phẩm còn hàng; có ít nhất 1 mã giảm giá đang hiệu lực
+Phụ trách: Thành viên 3",Medium,,
+51,50,Task,[FHS_CRT_01] Thêm sản phẩm vào giỏ,"*Mã TC:* FHS_CRT_01
+*Mô tả:* Bấm 'Thêm vào giỏ hàng' tại trang chi tiết
+
+*Các bước:*
+1. Mở trang chi tiết 'Nhà Giả Kim'
+2. Bấm 'Thêm vào giỏ hàng'
+
+*Dữ liệu:* Số lượng: 1
+*Kết quả mong đợi:* Thông báo thêm thành công, số trên icon Giỏ hàng tăng 1
+*Phụ thuộc:* FHS_DET_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M03,auto
+52,50,Task,[FHS_CRT_02] Mua ngay,"*Mã TC:* FHS_CRT_02
+*Mô tả:* Bấm 'Mua ngay' tại trang chi tiết
+
+*Các bước:*
+1. Mở trang chi tiết sách
+2. Bấm 'Mua ngay'
+
+*Dữ liệu:* Số lượng: 1
+*Kết quả mong đợi:* Sản phẩm được thêm vào giỏ và chuyển thẳng đến bước thanh toán/giỏ hàng
+*Phụ thuộc:* FHS_DET_01
+*Hình thức:* Chạy tay",Medium,FHS-M03,manual
+53,50,Task,[FHS_CRT_03] Cộng dồn số lượng,"*Mã TC:* FHS_CRT_03
+*Mô tả:* Thêm cùng một sản phẩm 2 lần
+
+*Các bước:*
+1. Thêm 'Nhà Giả Kim' vào giỏ
+2. Thêm 'Nhà Giả Kim' lần nữa
+3. Mở Giỏ hàng
+
+*Dữ liệu:* Cùng sản phẩm
+*Kết quả mong đợi:* Giỏ có 1 dòng với số lượng = 2, thành tiền nhân đôi
+*Phụ thuộc:* FHS_CRT_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M03,auto
+54,50,Task,[FHS_CRT_04] Tăng/giảm số lượng,"*Mã TC:* FHS_CRT_04
+*Mô tả:* Dùng nút +/- trong giỏ hàng
+
+*Các bước:*
+1. Mở Giỏ hàng
+2. Bấm '+' 2 lần, '-' 1 lần
+
+*Dữ liệu:* SL: 1 -> 3 -> 2
+*Kết quả mong đợi:* Số lượng và thành tiền, tổng tiền cập nhật ngay theo từng thao tác
+*Phụ thuộc:* FHS_CRT_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M03,auto
+55,50,Task,[FHS_CRT_05] Nhập số lượng không hợp lệ,"*Mã TC:* FHS_CRT_05
+*Mô tả:* Nhập 0, số âm, chữ vào ô số lượng
+
+*Các bước:*
+1. Mở Giỏ hàng
+2. Nhập lần lượt: '0', '-1', 'abc' vào ô số lượng
+
+*Dữ liệu:* SL: 0 / -1 / abc
+*Kết quả mong đợi:* Không chấp nhận giá trị không hợp lệ, tự đưa về giá trị tối thiểu 1 hoặc báo lỗi
+*Phụ thuộc:* FHS_CRT_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M03,auto
+56,50,Task,[FHS_CRT_06] Số lượng vượt tồn kho,"*Mã TC:* FHS_CRT_06
+*Mô tả:* Nhập số lượng rất lớn
+
+*Các bước:*
+1. Mở Giỏ hàng
+2. Nhập số lượng: '9999'
+
+*Dữ liệu:* SL: 9999
+*Kết quả mong đợi:* Thông báo vượt số lượng tồn kho / giới hạn mua, không cho đặt quá tồn
+*Phụ thuộc:* FHS_CRT_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M03,auto
+57,50,Task,[FHS_CRT_07] Xóa sản phẩm khỏi giỏ,"*Mã TC:* FHS_CRT_07
+*Mô tả:* Bấm icon xóa ở một dòng sản phẩm
+
+*Các bước:*
+1. Mở Giỏ hàng có 2 sản phẩm
+2. Bấm icon thùng rác ở 1 sản phẩm
+
+*Dữ liệu:* Giỏ 2 sản phẩm
+*Kết quả mong đợi:* Sản phẩm bị xóa, tổng tiền và số trên icon giỏ cập nhật
+*Phụ thuộc:* FHS_CRT_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M03,auto
+58,50,Task,[FHS_CRT_08] Chọn sản phẩm để thanh toán,"*Mã TC:* FHS_CRT_08
+*Mô tả:* Bỏ chọn checkbox một sản phẩm trong giỏ
+
+*Các bước:*
+1. Giỏ có 2 sản phẩm
+2. Bỏ tích checkbox sản phẩm thứ 2
+3. Quan sát 'Tổng Số Tiền'
+
+*Dữ liệu:* Giỏ 2 sản phẩm
+*Kết quả mong đợi:* Tổng tiền chỉ tính các sản phẩm đang được tích chọn
+*Phụ thuộc:* FHS_CRT_07
+*Hình thức:* Chạy tay",Medium,FHS-M03,manual
+59,50,Task,[FHS_CRT_09] Đồng bộ giỏ hàng sau đăng nhập,"*Mã TC:* FHS_CRT_09
+*Mô tả:* Giỏ hàng được giữ sau khi đăng xuất và đăng nhập lại
+
+*Các bước:*
+1. Đăng nhập, thêm 1 sản phẩm
+2. Đăng xuất
+3. Đăng nhập lại
+
+*Dữ liệu:* Tài khoản có giỏ hàng
+*Kết quả mong đợi:* Sản phẩm vẫn còn trong giỏ với đúng số lượng
+*Phụ thuộc:* FHS_LOG_01
+*Hình thức:* Chạy tay",Medium,FHS-M03,manual
+60,50,Task,[FHS_PRO_01] Áp mã giảm giá hợp lệ,"*Mã TC:* FHS_PRO_01
+*Mô tả:* Nhập mã giảm giá còn hạn, đủ điều kiện
+
+*Các bước:*
+1. Tại giỏ hàng/thanh toán, mục 'Khuyến mãi' bấm 'Chọn mã' hoặc nhập vào ô 'Mã Giảm Giá/Mã Quà Tặng'
+2. Bấm 'Áp dụng'
+
+*Dữ liệu:* Mã đang hiệu lực (lấy từ trang Ưu đãi)
+*Kết quả mong đợi:* Thông báo áp mã thành công, dòng giảm giá hiển thị và tổng tiền giảm đúng giá trị mã
+*Phụ thuộc:* FHS_CRT_01
+*Hình thức:* Chạy tay",Medium,FHS-M03,manual
+61,50,Task,[FHS_PRO_02] Mã giảm giá không tồn tại,"*Mã TC:* FHS_PRO_02
+*Mô tả:* Nhập mã sai
+
+*Các bước:*
+1. Nhập mã: 'SAIMA123'
+2. Bấm 'Áp dụng'
+
+*Dữ liệu:* Mã: SAIMA123
+*Kết quả mong đợi:* Báo mã không hợp lệ, tổng tiền không đổi
+*Phụ thuộc:* FHS_CRT_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M03,auto
+62,50,Task,[FHS_PRO_03] Mã chưa đủ giá trị đơn tối thiểu,"*Mã TC:* FHS_PRO_03
+*Mô tả:* Áp mã yêu cầu đơn tối thiểu cao hơn giá trị giỏ
+
+*Các bước:*
+1. Giỏ hàng có tổng < điều kiện của mã
+2. Áp dụng mã đó
+
+*Dữ liệu:* Mã yêu cầu đơn từ X đ
+*Kết quả mong đợi:* Báo chưa đủ điều kiện, hiển thị số tiền cần mua thêm, không trừ tiền
+*Phụ thuộc:* FHS_CRT_01
+*Hình thức:* Chạy tay",Medium,FHS-M03,manual
+63,50,Task,[FHS_PRO_04] Đổi mã giảm giá,"*Mã TC:* FHS_PRO_04
+*Mô tả:* Gỡ mã đang áp và áp mã khác
+
+*Các bước:*
+1. Áp mã A
+2. Gỡ mã A, áp mã B
+3. Quan sát tổng tiền
+
+*Dữ liệu:* Mã A, mã B
+*Kết quả mong đợi:* Tổng tiền tính lại ngay theo mã B, không cộng dồn mã A
+*Phụ thuộc:* FHS_PRO_01
+*Hình thức:* Chạy tay",Medium,FHS-M03,manual
+64,50,Task,[FHS_PRO_05] Mã giảm giá với sản phẩm Flash Sale,"*Mã TC:* FHS_PRO_05
+*Mô tả:* Áp coupon cho đơn chỉ có sản phẩm Flash Sale
+
+*Các bước:*
+1. Thêm 1 sản phẩm từ trang Flash Sale vào giỏ
+2. Áp mã giảm giá thường
+
+*Dữ liệu:* Sản phẩm Flash Sale
+*Kết quả mong đợi:* Hệ thống áp đúng thể lệ đang công bố (thường là không áp thêm coupon) và thông báo rõ lý do
+*Phụ thuộc:* FHS_CAT_04
+*Hình thức:* Chạy tay",Medium,FHS-M03,manual
+65,50,Task,[FHS_PRO_06] Ưu đãi Freeship,"*Mã TC:* FHS_PRO_06
+*Mô tả:* Áp mã/lượt freeship cho đơn đủ điều kiện
+
+*Các bước:*
+1. Đăng nhập, giỏ hàng đạt mức tối thiểu của ưu đãi freeship
+2. Tại thanh toán, chọn mã Freeship / 'Sử dụng freeship'
+
+*Dữ liệu:* Đơn đủ điều kiện freeship
+*Kết quả mong đợi:* Phí vận chuyển được trừ đúng mức ưu đãi, số lượt freeship giảm 1 sau khi đặt
+*Phụ thuộc:* FHS_LOG_01
+*Hình thức:* Chạy tay",Medium,FHS-M03,manual
+66,,Epic,FHS-M04 Đặt hàng & Quản lý đơn hàng,"Kiểm tra trang thanh toán, địa chỉ giao hàng, phí vận chuyển, hóa đơn GTGT, đặt hàng, theo dõi và hủy đơn
+Tiền điều kiện: Đã đăng nhập, giỏ hàng có sản phẩm
+Phụ trách: Thành viên 4",Medium,,
+67,66,Task,[FHS_ORD_01] Nhập địa chỉ giao hàng hợp lệ,"*Mã TC:* FHS_ORD_01
+*Mô tả:* Điền đầy đủ thông tin người nhận tại trang thanh toán
+
+*Các bước:*
+1. Giỏ hàng -> 'Thanh toán'
+2. Nhập Họ tên: 'Nguyễn Văn A', SĐT: '0912345678'
+3. Chọn Tỉnh: Hà Nội, Quận: Hoàng Mai, Phường: Đại Kim
+4. Nhập địa chỉ: 'Số 1 Nghiêm Xuân Yêm'
+
+*Dữ liệu:* Thông tin người nhận chuẩn
+*Kết quả mong đợi:* Thông tin được chấp nhận, hiển thị phương thức vận chuyển và phí ship
+*Phụ thuộc:* FHS_CRT_01
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+68,66,Task,[FHS_ORD_02] Tự điền địa chỉ mặc định,"*Mã TC:* FHS_ORD_02
+*Mô tả:* Tài khoản có sổ địa chỉ mặc định
+
+*Các bước:*
+1. Đăng nhập tài khoản có địa chỉ mặc định
+2. Vào trang thanh toán
+
+*Dữ liệu:* Tài khoản có sổ địa chỉ
+*Kết quả mong đợi:* Địa chỉ mặc định tự được chọn; đổi được sang địa chỉ khác trong sổ
+*Phụ thuộc:* FHS_PRF_02
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+69,66,Task,[FHS_ORD_03] Bỏ trống Họ tên người nhận,"*Mã TC:* FHS_ORD_03
+*Mô tả:* Không nhập Họ tên
+
+*Các bước:*
+1. Tại trang thanh toán, để trống 'Họ và tên người nhận'
+2. Điền các trường khác -> 'Xác nhận thanh toán'
+
+*Dữ liệu:* Họ tên rỗng
+*Kết quả mong đợi:* Chặn đặt hàng, báo lỗi bắt buộc nhập Họ tên
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+70,66,Task,[FHS_ORD_04] SĐT người nhận không đủ 10 số,"*Mã TC:* FHS_ORD_04
+*Mô tả:* Nhập SĐT 8 chữ số
+
+*Các bước:*
+1. Nhập SĐT: '09123456'
+2. Bấm 'Xác nhận thanh toán'
+
+*Dữ liệu:* SĐT: 09123456
+*Kết quả mong đợi:* Báo lỗi SĐT không hợp lệ, không cho đặt hàng
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+71,66,Task,[FHS_ORD_05] Chưa chọn Tỉnh/Quận/Phường,"*Mã TC:* FHS_ORD_05
+*Mô tả:* Bỏ trống địa giới hành chính
+
+*Các bước:*
+1. Nhập Họ tên, SĐT, địa chỉ nhưng không chọn Tỉnh/Quận/Phường
+2. Bấm 'Xác nhận thanh toán'
+
+*Dữ liệu:* Địa giới rỗng
+*Kết quả mong đợi:* Báo lỗi yêu cầu chọn đủ Tỉnh/Thành, Quận/Huyện, Phường/Xã
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+72,66,Task,[FHS_ORD_06] Phí vận chuyển theo khu vực,"*Mã TC:* FHS_ORD_06
+*Mô tả:* Đổi địa chỉ giữa nội thành và tỉnh khác
+
+*Các bước:*
+1. Chọn địa chỉ Hà Nội, ghi lại phí ship
+2. Đổi sang địa chỉ tại Cà Mau
+3. So sánh phí ship và ngày giao dự kiến
+
+*Dữ liệu:* 2 địa chỉ khác vùng
+*Kết quả mong đợi:* Phí vận chuyển và 'Dự kiến giao' cập nhật theo địa chỉ, tổng tiền tính lại đúng
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+73,66,Task,[FHS_ORD_07] Xuất hóa đơn GTGT,"*Mã TC:* FHS_ORD_07
+*Mô tả:* Yêu cầu xuất hóa đơn công ty
+
+*Các bước:*
+1. Tại trang thanh toán tích 'Xuất hóa đơn GTGT'
+2. Nhập Tên công ty, Mã số thuế: '0101234567', Địa chỉ, Email nhận hóa đơn
+
+*Dữ liệu:* MST: 0101234567
+*Kết quả mong đợi:* Lưu thông tin xuất hóa đơn cùng đơn hàng; bỏ trống MST thì báo lỗi
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+74,66,Task,[FHS_ORD_08] Ghi chú đơn hàng,"*Mã TC:* FHS_ORD_08
+*Mô tả:* Nhập ghi chú cho đơn
+
+*Các bước:*
+1. Tại ô ghi chú nhập: 'Giao giờ hành chính'
+2. Đặt hàng
+
+*Dữ liệu:* Ghi chú 20 ký tự
+*Kết quả mong đợi:* Ghi chú được lưu và hiển thị trong chi tiết đơn hàng
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+75,66,Task,[FHS_ORD_09] Kiểm tra lại đơn trước khi đặt,"*Mã TC:* FHS_ORD_09
+*Mô tả:* Xem mục 'Kiểm tra lại đơn hàng'
+
+*Các bước:*
+1. Tại trang thanh toán, cuộn tới 'Kiểm tra lại đơn hàng'
+2. So sánh với giỏ hàng
+
+*Dữ liệu:* Giỏ 2 sản phẩm
+*Kết quả mong đợi:* Danh sách sản phẩm, số lượng, đơn giá khớp với giỏ hàng; tổng tiền = tạm tính - giảm giá + phí ship
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M04,auto
+76,66,Task,[FHS_ORD_10] Đặt hàng thành công,"*Mã TC:* FHS_ORD_10
+*Mô tả:* Hoàn tất đặt hàng với COD
+
+*Các bước:*
+1. Điền thông tin hợp lệ, chọn COD
+2. Bấm 'Xác nhận thanh toán'
+
+*Dữ liệu:* Đơn COD
+*Kết quả mong đợi:* Hiển thị trang đặt hàng thành công kèm mã đơn; nhận thông báo/email xác nhận; giỏ hàng được làm trống
+*Phụ thuộc:* FHS_PAY_01
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+77,66,Task,[FHS_ORD_11] Xem danh sách đơn hàng,"*Mã TC:* FHS_ORD_11
+*Mô tả:* Xem 'Đơn hàng của tôi'
+
+*Các bước:*
+1. Vào Tài khoản -> 'Đơn hàng của tôi'
+
+*Dữ liệu:* Tài khoản có đơn
+*Kết quả mong đợi:* Đơn vừa đặt xuất hiện đầu danh sách với đúng mã, ngày, tổng tiền, trạng thái
+*Phụ thuộc:* FHS_ORD_10
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+78,66,Task,[FHS_ORD_12] Lọc đơn theo trạng thái,"*Mã TC:* FHS_ORD_12
+*Mô tả:* Chuyển các tab trạng thái đơn
+
+*Các bước:*
+1. Tại 'Đơn hàng của tôi', bấm lần lượt các tab: Chờ thanh toán, Đang xử lý, Đang giao, Hoàn tất, Bị hủy
+
+*Dữ liệu:* Các tab trạng thái
+*Kết quả mong đợi:* Mỗi tab chỉ hiển thị đơn có trạng thái tương ứng
+*Phụ thuộc:* FHS_ORD_11
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+79,66,Task,[FHS_ORD_13] Hủy đơn khi đang chờ xử lý,"*Mã TC:* FHS_ORD_13
+*Mô tả:* Hủy đơn vừa đặt
+
+*Các bước:*
+1. Mở chi tiết đơn vừa đặt (trạng thái chờ xác nhận)
+2. Bấm 'Hủy đơn hàng', chọn lý do -> xác nhận
+
+*Dữ liệu:* Đơn mới
+*Kết quả mong đợi:* Đơn chuyển sang 'Bị hủy'; mã giảm giá/F-Point đã dùng được hoàn theo chính sách
+*Phụ thuộc:* FHS_ORD_10
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+80,66,Task,[FHS_ORD_14] Không thể hủy đơn đang giao,"*Mã TC:* FHS_ORD_14
+*Mô tả:* Thử hủy đơn đã bàn giao vận chuyển
+
+*Các bước:*
+1. Mở chi tiết một đơn có trạng thái 'Đang giao'
+2. Tìm nút 'Hủy đơn hàng'
+
+*Dữ liệu:* Đơn đang giao
+*Kết quả mong đợi:* Không có nút hủy hoặc báo không thể hủy ở trạng thái này
+*Phụ thuộc:* FHS_ORD_11
+*Hình thức:* Chạy tay",High,FHS-M04,manual
+81,,Epic,FHS-M05 Thanh toán đa kênh & F-Point,"Kiểm tra các phương thức COD, ZaloPay, VNPAY, ShopeePay, MoMo, ATM/Internet Banking, Visa/Master/JCB và thanh toán bằng F-Point
+Tiền điều kiện: Đơn hàng đã tới bước chọn phương thức thanh toán
+Phụ trách: Thành viên 5",Medium,,
+82,81,Task,[FHS_PAY_01] Thanh toán khi nhận hàng (COD),"*Mã TC:* FHS_PAY_01
+*Mô tả:* Chọn thanh toán bằng tiền mặt khi nhận hàng
+
+*Các bước:*
+1. Tại 'Phương thức thanh toán' chọn 'Thanh toán bằng tiền mặt khi nhận hàng'
+2. Bấm 'Xác nhận thanh toán'
+
+*Dữ liệu:* Phương thức: COD
+*Kết quả mong đợi:* Đơn được tạo với trạng thái chưa thanh toán, phương thức COD hiển thị trong chi tiết đơn
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Chạy tay",High,FHS-M05,manual
+83,81,Task,[FHS_PAY_02] Ví ZaloPay,"*Mã TC:* FHS_PAY_02
+*Mô tả:* Chuyển sang cổng ZaloPay
+
+*Các bước:*
+1. Chọn 'Ví ZaloPay' -> 'Xác nhận thanh toán'
+2. Quan sát trang cổng thanh toán
+
+*Dữ liệu:* Phương thức: ZaloPay
+*Kết quả mong đợi:* Chuyển sang cổng ZaloPay với đúng số tiền và mã đơn (QR trên desktop / mở app trên mobile)
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+84,81,Task,[FHS_PAY_03] VNPAY,"*Mã TC:* FHS_PAY_03
+*Mô tả:* Thanh toán qua VNPAY QR
+
+*Các bước:*
+1. Chọn 'VNPAY' -> 'Xác nhận thanh toán'
+2. Quan sát trang VNPAY
+
+*Dữ liệu:* Phương thức: VNPAY
+*Kết quả mong đợi:* Hiển thị trang VNPAY với đúng số tiền, đơn vị nhận là FAHASA, có thời hạn thanh toán
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+85,81,Task,[FHS_PAY_04] Ví ShopeePay,"*Mã TC:* FHS_PAY_04
+*Mô tả:* Chuyển sang cổng ShopeePay
+
+*Các bước:*
+1. Chọn 'Ví ShopeePay' -> 'Xác nhận thanh toán'
+
+*Dữ liệu:* Phương thức: ShopeePay
+*Kết quả mong đợi:* Chuyển sang trang/app ShopeePay với đúng số tiền
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+86,81,Task,[FHS_PAY_05] Ví MoMo,"*Mã TC:* FHS_PAY_05
+*Mô tả:* Thanh toán qua ví MoMo
+
+*Các bước:*
+1. Chọn 'Ví Momo' -> 'Xác nhận thanh toán'
+2. Quét QR bằng app MoMo và xác nhận
+
+*Dữ liệu:* Phương thức: MoMo
+*Kết quả mong đợi:* Thanh toán thành công, quay về Fahasa, đơn chuyển trạng thái 'Đã thanh toán'
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+87,81,Task,[FHS_PAY_06] ATM / Internet Banking,"*Mã TC:* FHS_PAY_06
+*Mô tả:* Chọn thẻ ATM nội địa
+
+*Các bước:*
+1. Chọn 'ATM / Internet Banking' -> 'Xác nhận thanh toán'
+2. Kiểm tra danh sách ngân hàng
+
+*Dữ liệu:* Phương thức: ATM
+*Kết quả mong đợi:* Hiển thị danh sách ngân hàng nội địa, chọn ngân hàng chuyển sang trang nhập thông tin thẻ
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+88,81,Task,[FHS_PAY_07] Thẻ Visa / Master / JCB,"*Mã TC:* FHS_PAY_07
+*Mô tả:* Chọn thanh toán thẻ quốc tế
+
+*Các bước:*
+1. Chọn 'Visa / Master / JCB' -> 'Xác nhận thanh toán'
+2. Kiểm tra trang nhập thẻ (không nhập thẻ thật)
+
+*Dữ liệu:* Phương thức: Thẻ quốc tế
+*Kết quả mong đợi:* Trang nhập thẻ chạy HTTPS, thuộc cổng thanh toán được cấp phép, hiển thị đúng số tiền
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+89,81,Task,[FHS_PAY_08] Hủy giao dịch tại cổng thanh toán,"*Mã TC:* FHS_PAY_08
+*Mô tả:* Bấm Hủy/Quay lại tại cổng
+
+*Các bước:*
+1. Chọn VNPAY -> 'Xác nhận thanh toán'
+2. Tại trang VNPAY bấm 'Hủy thanh toán'
+
+*Dữ liệu:* Giao dịch bị hủy
+*Kết quả mong đợi:* Quay về Fahasa, báo thanh toán chưa thành công; đơn ở trạng thái chờ thanh toán và cho phép thanh toán lại hoặc đổi phương thức
+*Phụ thuộc:* FHS_PAY_03
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+90,81,Task,[FHS_PAY_09] Thanh toán bằng F-Point,"*Mã TC:* FHS_PAY_09
+*Mô tả:* Dùng F-Point trừ vào đơn
+
+*Các bước:*
+1. Đăng nhập tài khoản có F-Point
+2. Tại thanh toán tích 'Sử dụng F-point để thanh toán', nhập số điểm
+3. Quan sát tổng tiền
+
+*Dữ liệu:* F-Point ≤ số dư
+*Kết quả mong đợi:* Tổng tiền giảm đúng số F-Point dùng; số dư F-Point giảm tương ứng sau khi đặt
+*Phụ thuộc:* FHS_LOG_01
+*Hình thức:* Chạy tay",High,FHS-M05,manual
+91,81,Task,[FHS_PAY_10] F-Point vượt số dư,"*Mã TC:* FHS_PAY_10
+*Mô tả:* Nhập số F-Point lớn hơn số đang có
+
+*Các bước:*
+1. Tích 'Sử dụng F-point'
+2. Nhập số điểm lớn hơn 'Số F-Point hiện có'
+
+*Dữ liệu:* F-Point > số dư
+*Kết quả mong đợi:* Báo lỗi hoặc tự giới hạn bằng số dư hiện có, không cho tổng tiền âm
+*Phụ thuộc:* FHS_PAY_09
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+92,81,Task,[FHS_PAY_11] Tính tổng tiền cuối cùng,"*Mã TC:* FHS_PAY_11
+*Mô tả:* Đối chiếu tổng tiền khi kết hợp mã giảm giá + F-Point + phí ship
+
+*Các bước:*
+1. Áp 1 mã giảm giá, dùng F-Point, chọn địa chỉ có phí ship
+2. Tự tính: Tạm tính - Giảm giá - F-Point + Phí vận chuyển
+3. So sánh với 'Tổng Số Tiền'
+
+*Dữ liệu:* Đơn kết hợp nhiều ưu đãi
+*Kết quả mong đợi:* Tổng tiền hệ thống khớp với phép tính tay, đúng đến từng đồng
+*Phụ thuộc:* FHS_PRO_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+93,81,Task,[FHS_PAY_12] Bấm 'Xác nhận thanh toán' 2 lần liên tiếp,"*Mã TC:* FHS_PAY_12
+*Mô tả:* Kiểm tra chống tạo đơn trùng (đoán lỗi)
+
+*Các bước:*
+1. Điền thông tin hợp lệ, chọn COD
+2. Bấm nhanh 'Xác nhận thanh toán' 2 lần liên tiếp
+3. Mở 'Đơn hàng của tôi'
+
+*Dữ liệu:* Double-click nút xác nhận
+*Kết quả mong đợi:* Nút bị khóa sau lần bấm đầu, chỉ tạo đúng 1 đơn hàng
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+94,81,Task,[FHS_PAY_13] Back / tải lại trang sau khi đặt thành công,"*Mã TC:* FHS_PAY_13
+*Mô tả:* Kiểm tra không tạo đơn trùng khi quay lại (đoán lỗi)
+
+*Các bước:*
+1. Đặt hàng thành công
+2. Bấm Back của trình duyệt, sau đó F5 trang kết quả
+3. Mở 'Đơn hàng của tôi'
+
+*Dữ liệu:* Back + F5
+*Kết quả mong đợi:* Không tạo thêm đơn mới; giỏ hàng vẫn trống, không gửi lại form
+*Phụ thuộc:* FHS_ORD_10
+*Hình thức:* Chạy tay",High,FHS-M05,manual
+95,81,Task,[FHS_PAY_14] Mã QR thanh toán hết hạn,"*Mã TC:* FHS_PAY_14
+*Mô tả:* Để quá thời hạn hiệu lực của QR rồi mới quét
+
+*Các bước:*
+1. Chọn VNPAY -> 'Xác nhận thanh toán'
+2. Chờ hết đồng hồ đếm ngược tại cổng
+3. Quét mã QR
+
+*Dữ liệu:* QR hết hạn
+*Kết quả mong đợi:* Cổng báo giao dịch hết hạn, không trừ tiền; đơn ở trạng thái chờ thanh toán / thất bại và cho thanh toán lại
+*Phụ thuộc:* FHS_PAY_03
+*Hình thức:* Chạy tay",High,FHS-M05,manual
+96,81,Task,[FHS_PAY_15] Đơn 0đ khi F-Point bằng tổng tiền,"*Mã TC:* FHS_PAY_15
+*Mô tả:* Giá trị biên: F-Point trừ hết tổng đơn
+
+*Các bước:*
+1. Tài khoản có F-Point ≥ tổng đơn
+2. Tích 'Sử dụng F-point', nhập số điểm bằng đúng tổng tiền
+3. Quan sát tổng tiền và phần chọn phương thức
+
+*Dữ liệu:* F-Point = Tổng tiền
+*Kết quả mong đợi:* Tổng = 0đ, không bắt chuyển cổng thanh toán, đặt hàng thành công; hoặc hệ thống giới hạn theo thể lệ công bố
+*Phụ thuộc:* FHS_PAY_09
+*Hình thức:* Chạy tay",High,FHS-M05,manual
+97,81,Task,[FHS_PAY_16] F-Point bằng số dư + 1,"*Mã TC:* FHS_PAY_16
+*Mô tả:* Giá trị biên: vượt số dư đúng 1 điểm
+
+*Các bước:*
+1. Ghi lại 'Số F-Point hiện có' = S
+2. Nhập số điểm = S + 1
+
+*Dữ liệu:* F-Point = S+1
+*Kết quả mong đợi:* Báo lỗi hoặc tự giới hạn về S; nhập đúng S thì được chấp nhận
+*Phụ thuộc:* FHS_PAY_09
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+98,81,Task,[FHS_PAY_17] Thanh toán lại đơn chờ thanh toán,"*Mã TC:* FHS_PAY_17
+*Mô tả:* Chuyển trạng thái: Chờ thanh toán -> Đã thanh toán
+
+*Các bước:*
+1. Mở chi tiết đơn có trạng thái chờ thanh toán (sau FHS_PAY_08)
+2. Bấm 'Thanh toán lại', chọn MoMo và hoàn tất
+
+*Dữ liệu:* Đơn chờ thanh toán
+*Kết quả mong đợi:* Thanh toán thành công, đơn chuyển sang 'Đã thanh toán', không sinh đơn mới
+*Phụ thuộc:* FHS_PAY_08
+*Hình thức:* Chạy tay",High,FHS-M05,manual
+99,,Epic,FHS-M06 Kiểm thử Phi chức năng,"Kiểm tra giao diện Desktop/Mobile, liên kết hỏng, hiệu năng (Lighthouse, PageSpeed, JMeter tải nhẹ), bảo mật cơ bản và tương thích trình duyệt
+Tiền điều kiện: Chrome DevTools, PageSpeed Insights, JMeter; trình duyệt Chrome, Edge, Firefox, Safari
+Phụ trách: Thành viên 5",Medium,,
+100,99,Task,[FHS_GUI_01] Giao diện Desktop,"*Mã TC:* FHS_GUI_01
+*Mô tả:* Kiểm tra bố cục trang chủ ở 1920x1080
+
+*Các bước:*
+1. Mở trang chủ trên Chrome ở độ phân giải 1920x1080
+2. Kiểm tra Header, banner, menu Danh mục, Footer
+
+*Dữ liệu:* Viewport 1920x1080
+*Kết quả mong đợi:* Bố cục cân đối, không vỡ khung, không chồng chữ, ảnh không méo
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M06,manual
+101,99,Task,[FHS_GUI_02] Giao diện Mobile (Responsive),"*Mã TC:* FHS_GUI_02
+*Mô tả:* Kiểm tra trang chủ, chi tiết, giỏ hàng ở màn hình điện thoại
+
+*Các bước:*
+1. Mở DevTools -> Device Toolbar -> iPhone 14 (390x844)
+2. Duyệt trang chủ, chi tiết sản phẩm, giỏ hàng
+
+*Dữ liệu:* Viewport 390x844
+*Kết quả mong đợi:* Giao diện co giãn phù hợp, không có thanh cuộn ngang, nút bấm đủ lớn
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M06,auto
+102,99,Task,[FHS_GUI_03] Kiểm tra liên kết hỏng,"*Mã TC:* FHS_GUI_03
+*Mô tả:* Rà soát link trên trang chủ và Footer
+
+*Các bước:*
+1. Dùng công cụ kiểm tra link (VD: Broken Link Checker) quét trang chủ
+2. Bấm thử các link chính sách ở Footer
+
+*Dữ liệu:* Toàn bộ link trang chủ
+*Kết quả mong đợi:* Không có liên kết trả về 404/500
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M06,auto
+103,99,Task,[FHS_GUI_04] Hiển thị tiếng Việt và định dạng giá,"*Mã TC:* FHS_GUI_04
+*Mô tả:* Kiểm tra font chữ có dấu và định dạng tiền
+
+*Các bước:*
+1. Duyệt trang danh mục và chi tiết
+2. Kiểm tra dấu tiếng Việt và định dạng giá (VD: 79.000 đ)
+
+*Dữ liệu:* Trang danh mục, chi tiết
+*Kết quả mong đợi:* Không lỗi font; giá hiển thị thống nhất phân cách hàng nghìn và đơn vị đ
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M06,manual
+104,99,Task,[FHS_PERF_01] Thời gian tải trang chủ (Desktop),"*Mã TC:* FHS_PERF_01
+*Mô tả:* Đo bằng Lighthouse chế độ Desktop
+
+*Các bước:*
+1. Mở DevTools -> Lighthouse -> Desktop -> Analyze
+2. Ghi lại LCP, Performance score
+
+*Dữ liệu:* Lighthouse Desktop
+*Kết quả mong đợi:* LCP ≤ 2.5s, Performance ≥ 70 (ngưỡng nhóm tự đặt)
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M06,auto
+105,99,Task,[FHS_PERF_02] Thời gian tải trang chủ (Mobile),"*Mã TC:* FHS_PERF_02
+*Mô tả:* Đo bằng PageSpeed Insights chế độ Mobile
+
+*Các bước:*
+1. Mở https://pagespeed.web.dev
+2. Nhập https://www.fahasa.com -> phân tích tab Mobile
+3. Ghi lại LCP, CLS, Performance
+
+*Dữ liệu:* PageSpeed Mobile
+*Kết quả mong đợi:* LCP ≤ 4s, CLS ≤ 0.1 (ngưỡng nhóm tự đặt)
+*Phụ thuộc:* Không
+*Hình thức:* Chạy tay",Medium,FHS-M06,manual
+106,99,Task,[FHS_PERF_03] Tải nhẹ trang tìm kiếm,"*Mã TC:* FHS_PERF_03
+*Mô tả:* Gửi truy vấn tìm kiếm đồng thời ở mức nhỏ bằng JMeter
+
+*Các bước:*
+1. JMeter: Thread Group 10 người dùng ảo, ramp-up 30s, mỗi người 3 lần
+2. Request: tìm kiếm 'nha gia kim'
+3. Xem Summary Report
+
+*Dữ liệu:* 10 VU x 3 vòng (tải nhẹ, không gây ảnh hưởng hệ thống thật)
+*Kết quả mong đợi:* Thời gian phản hồi trung bình ≤ 3s, tỷ lệ lỗi 0%
+*Phụ thuộc:* FHS_SCH_02
+*Hình thức:* Chạy tay",Medium,FHS-M06,manual
+107,99,Task,[FHS_SEC_01] Kết nối HTTPS,"*Mã TC:* FHS_SEC_01
+*Mô tả:* Kiểm tra chứng chỉ và chuyển hướng HTTP -> HTTPS
+
+*Các bước:*
+1. Truy cập http://fahasa.com
+2. Kiểm tra URL sau chuyển hướng và biểu tượng ổ khóa
+
+*Dữ liệu:* http://fahasa.com
+*Kết quả mong đợi:* Tự chuyển sang HTTPS, chứng chỉ hợp lệ, còn hạn
+*Phụ thuộc:* Không
+*Hình thức:* Tự động (Selenium)",High,FHS-M06,auto
+108,99,Task,[FHS_SEC_02] Truy cập trang tài khoản khi chưa đăng nhập,"*Mã TC:* FHS_SEC_02
+*Mô tả:* Mở trực tiếp URL trang tài khoản/đơn hàng
+
+*Các bước:*
+1. Đăng xuất
+2. Dán URL trang 'Đơn hàng của tôi' đã lưu trước đó vào thanh địa chỉ
+
+*Dữ liệu:* Phiên chưa đăng nhập
+*Kết quả mong đợi:* Chuyển về trang/popup đăng nhập, không hiển thị dữ liệu tài khoản
+*Phụ thuộc:* FHS_LGO_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M06,auto
+109,99,Task,[FHS_SEC_03] Thuộc tính cookie phiên,"*Mã TC:* FHS_SEC_03
+*Mô tả:* Kiểm tra cờ bảo mật của cookie đăng nhập
+
+*Các bước:*
+1. Đăng nhập
+2. DevTools -> Application -> Cookies
+3. Kiểm tra cookie phiên
+
+*Dữ liệu:* Cookie phiên
+*Kết quả mong đợi:* Cookie phiên có cờ Secure và HttpOnly
+*Phụ thuộc:* FHS_LOG_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M06,auto
+110,99,Task,[FHS_CMP_01] Tương thích trình duyệt,"*Mã TC:* FHS_CMP_01
+*Mô tả:* Chạy luồng tìm kiếm -> giỏ hàng trên nhiều trình duyệt
+
+*Các bước:*
+1. Thực hiện tìm sách, thêm vào giỏ, mở thanh toán trên Chrome, Edge, Firefox, Safari (iOS)
+
+*Dữ liệu:* 4 trình duyệt
+*Kết quả mong đợi:* Luồng hoạt động giống nhau, không lỗi giao diện hoặc chức năng
+*Phụ thuộc:* FHS_CRT_01
+*Hình thức:* Tự động (Selenium)",Medium,FHS-M06,auto

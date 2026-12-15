@@ -1,0 +1,196 @@
+﻿Issue Id,Parent Id,Issue Type,Summary,Description,Priority,Labels,Labels
+81,,Epic,FHS-M05 Thanh toán đa kênh & F-Point,"Kiểm tra các phương thức COD, ZaloPay, VNPAY, ShopeePay, MoMo, ATM/Internet Banking, Visa/Master/JCB và thanh toán bằng F-Point
+Tiền điều kiện: Đơn hàng đã tới bước chọn phương thức thanh toán
+Phụ trách: Thành viên 5",Medium,,
+82,81,Task,[FHS_PAY_01] Thanh toán khi nhận hàng (COD),"*Mã TC:* FHS_PAY_01
+*Mô tả:* Chọn thanh toán bằng tiền mặt khi nhận hàng
+
+*Các bước:*
+1. Tại 'Phương thức thanh toán' chọn 'Thanh toán bằng tiền mặt khi nhận hàng'
+2. Bấm 'Xác nhận thanh toán'
+
+*Dữ liệu:* Phương thức: COD
+*Kết quả mong đợi:* Đơn được tạo với trạng thái chưa thanh toán, phương thức COD hiển thị trong chi tiết đơn
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Chạy tay",High,FHS-M05,manual
+83,81,Task,[FHS_PAY_02] Ví ZaloPay,"*Mã TC:* FHS_PAY_02
+*Mô tả:* Chuyển sang cổng ZaloPay
+
+*Các bước:*
+1. Chọn 'Ví ZaloPay' -> 'Xác nhận thanh toán'
+2. Quan sát trang cổng thanh toán
+
+*Dữ liệu:* Phương thức: ZaloPay
+*Kết quả mong đợi:* Chuyển sang cổng ZaloPay với đúng số tiền và mã đơn (QR trên desktop / mở app trên mobile)
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+84,81,Task,[FHS_PAY_03] VNPAY,"*Mã TC:* FHS_PAY_03
+*Mô tả:* Thanh toán qua VNPAY QR
+
+*Các bước:*
+1. Chọn 'VNPAY' -> 'Xác nhận thanh toán'
+2. Quan sát trang VNPAY
+
+*Dữ liệu:* Phương thức: VNPAY
+*Kết quả mong đợi:* Hiển thị trang VNPAY với đúng số tiền, đơn vị nhận là FAHASA, có thời hạn thanh toán
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+85,81,Task,[FHS_PAY_04] Ví ShopeePay,"*Mã TC:* FHS_PAY_04
+*Mô tả:* Chuyển sang cổng ShopeePay
+
+*Các bước:*
+1. Chọn 'Ví ShopeePay' -> 'Xác nhận thanh toán'
+
+*Dữ liệu:* Phương thức: ShopeePay
+*Kết quả mong đợi:* Chuyển sang trang/app ShopeePay với đúng số tiền
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+86,81,Task,[FHS_PAY_05] Ví MoMo,"*Mã TC:* FHS_PAY_05
+*Mô tả:* Thanh toán qua ví MoMo
+
+*Các bước:*
+1. Chọn 'Ví Momo' -> 'Xác nhận thanh toán'
+2. Quét QR bằng app MoMo và xác nhận
+
+*Dữ liệu:* Phương thức: MoMo
+*Kết quả mong đợi:* Thanh toán thành công, quay về Fahasa, đơn chuyển trạng thái 'Đã thanh toán'
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+87,81,Task,[FHS_PAY_06] ATM / Internet Banking,"*Mã TC:* FHS_PAY_06
+*Mô tả:* Chọn thẻ ATM nội địa
+
+*Các bước:*
+1. Chọn 'ATM / Internet Banking' -> 'Xác nhận thanh toán'
+2. Kiểm tra danh sách ngân hàng
+
+*Dữ liệu:* Phương thức: ATM
+*Kết quả mong đợi:* Hiển thị danh sách ngân hàng nội địa, chọn ngân hàng chuyển sang trang nhập thông tin thẻ
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+88,81,Task,[FHS_PAY_07] Thẻ Visa / Master / JCB,"*Mã TC:* FHS_PAY_07
+*Mô tả:* Chọn thanh toán thẻ quốc tế
+
+*Các bước:*
+1. Chọn 'Visa / Master / JCB' -> 'Xác nhận thanh toán'
+2. Kiểm tra trang nhập thẻ (không nhập thẻ thật)
+
+*Dữ liệu:* Phương thức: Thẻ quốc tế
+*Kết quả mong đợi:* Trang nhập thẻ chạy HTTPS, thuộc cổng thanh toán được cấp phép, hiển thị đúng số tiền
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+89,81,Task,[FHS_PAY_08] Hủy giao dịch tại cổng thanh toán,"*Mã TC:* FHS_PAY_08
+*Mô tả:* Bấm Hủy/Quay lại tại cổng
+
+*Các bước:*
+1. Chọn VNPAY -> 'Xác nhận thanh toán'
+2. Tại trang VNPAY bấm 'Hủy thanh toán'
+
+*Dữ liệu:* Giao dịch bị hủy
+*Kết quả mong đợi:* Quay về Fahasa, báo thanh toán chưa thành công; đơn ở trạng thái chờ thanh toán và cho phép thanh toán lại hoặc đổi phương thức
+*Phụ thuộc:* FHS_PAY_03
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+90,81,Task,[FHS_PAY_09] Thanh toán bằng F-Point,"*Mã TC:* FHS_PAY_09
+*Mô tả:* Dùng F-Point trừ vào đơn
+
+*Các bước:*
+1. Đăng nhập tài khoản có F-Point
+2. Tại thanh toán tích 'Sử dụng F-point để thanh toán', nhập số điểm
+3. Quan sát tổng tiền
+
+*Dữ liệu:* F-Point ≤ số dư
+*Kết quả mong đợi:* Tổng tiền giảm đúng số F-Point dùng; số dư F-Point giảm tương ứng sau khi đặt
+*Phụ thuộc:* FHS_LOG_01
+*Hình thức:* Chạy tay",High,FHS-M05,manual
+91,81,Task,[FHS_PAY_10] F-Point vượt số dư,"*Mã TC:* FHS_PAY_10
+*Mô tả:* Nhập số F-Point lớn hơn số đang có
+
+*Các bước:*
+1. Tích 'Sử dụng F-point'
+2. Nhập số điểm lớn hơn 'Số F-Point hiện có'
+
+*Dữ liệu:* F-Point > số dư
+*Kết quả mong đợi:* Báo lỗi hoặc tự giới hạn bằng số dư hiện có, không cho tổng tiền âm
+*Phụ thuộc:* FHS_PAY_09
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+92,81,Task,[FHS_PAY_11] Tính tổng tiền cuối cùng,"*Mã TC:* FHS_PAY_11
+*Mô tả:* Đối chiếu tổng tiền khi kết hợp mã giảm giá + F-Point + phí ship
+
+*Các bước:*
+1. Áp 1 mã giảm giá, dùng F-Point, chọn địa chỉ có phí ship
+2. Tự tính: Tạm tính - Giảm giá - F-Point + Phí vận chuyển
+3. So sánh với 'Tổng Số Tiền'
+
+*Dữ liệu:* Đơn kết hợp nhiều ưu đãi
+*Kết quả mong đợi:* Tổng tiền hệ thống khớp với phép tính tay, đúng đến từng đồng
+*Phụ thuộc:* FHS_PRO_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+93,81,Task,[FHS_PAY_12] Bấm 'Xác nhận thanh toán' 2 lần liên tiếp,"*Mã TC:* FHS_PAY_12
+*Mô tả:* Kiểm tra chống tạo đơn trùng (đoán lỗi)
+
+*Các bước:*
+1. Điền thông tin hợp lệ, chọn COD
+2. Bấm nhanh 'Xác nhận thanh toán' 2 lần liên tiếp
+3. Mở 'Đơn hàng của tôi'
+
+*Dữ liệu:* Double-click nút xác nhận
+*Kết quả mong đợi:* Nút bị khóa sau lần bấm đầu, chỉ tạo đúng 1 đơn hàng
+*Phụ thuộc:* FHS_ORD_01
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+94,81,Task,[FHS_PAY_13] Back / tải lại trang sau khi đặt thành công,"*Mã TC:* FHS_PAY_13
+*Mô tả:* Kiểm tra không tạo đơn trùng khi quay lại (đoán lỗi)
+
+*Các bước:*
+1. Đặt hàng thành công
+2. Bấm Back của trình duyệt, sau đó F5 trang kết quả
+3. Mở 'Đơn hàng của tôi'
+
+*Dữ liệu:* Back + F5
+*Kết quả mong đợi:* Không tạo thêm đơn mới; giỏ hàng vẫn trống, không gửi lại form
+*Phụ thuộc:* FHS_ORD_10
+*Hình thức:* Chạy tay",High,FHS-M05,manual
+95,81,Task,[FHS_PAY_14] Mã QR thanh toán hết hạn,"*Mã TC:* FHS_PAY_14
+*Mô tả:* Để quá thời hạn hiệu lực của QR rồi mới quét
+
+*Các bước:*
+1. Chọn VNPAY -> 'Xác nhận thanh toán'
+2. Chờ hết đồng hồ đếm ngược tại cổng
+3. Quét mã QR
+
+*Dữ liệu:* QR hết hạn
+*Kết quả mong đợi:* Cổng báo giao dịch hết hạn, không trừ tiền; đơn ở trạng thái chờ thanh toán / thất bại và cho thanh toán lại
+*Phụ thuộc:* FHS_PAY_03
+*Hình thức:* Chạy tay",High,FHS-M05,manual
+96,81,Task,[FHS_PAY_15] Đơn 0đ khi F-Point bằng tổng tiền,"*Mã TC:* FHS_PAY_15
+*Mô tả:* Giá trị biên: F-Point trừ hết tổng đơn
+
+*Các bước:*
+1. Tài khoản có F-Point ≥ tổng đơn
+2. Tích 'Sử dụng F-point', nhập số điểm bằng đúng tổng tiền
+3. Quan sát tổng tiền và phần chọn phương thức
+
+*Dữ liệu:* F-Point = Tổng tiền
+*Kết quả mong đợi:* Tổng = 0đ, không bắt chuyển cổng thanh toán, đặt hàng thành công; hoặc hệ thống giới hạn theo thể lệ công bố
+*Phụ thuộc:* FHS_PAY_09
+*Hình thức:* Chạy tay",High,FHS-M05,manual
+97,81,Task,[FHS_PAY_16] F-Point bằng số dư + 1,"*Mã TC:* FHS_PAY_16
+*Mô tả:* Giá trị biên: vượt số dư đúng 1 điểm
+
+*Các bước:*
+1. Ghi lại 'Số F-Point hiện có' = S
+2. Nhập số điểm = S + 1
+
+*Dữ liệu:* F-Point = S+1
+*Kết quả mong đợi:* Báo lỗi hoặc tự giới hạn về S; nhập đúng S thì được chấp nhận
+*Phụ thuộc:* FHS_PAY_09
+*Hình thức:* Tự động (Selenium)",High,FHS-M05,auto
+98,81,Task,[FHS_PAY_17] Thanh toán lại đơn chờ thanh toán,"*Mã TC:* FHS_PAY_17
+*Mô tả:* Chuyển trạng thái: Chờ thanh toán -> Đã thanh toán
+
+*Các bước:*
+1. Mở chi tiết đơn có trạng thái chờ thanh toán (sau FHS_PAY_08)
+2. Bấm 'Thanh toán lại', chọn MoMo và hoàn tất
+
+*Dữ liệu:* Đơn chờ thanh toán
+*Kết quả mong đợi:* Thanh toán thành công, đơn chuyển sang 'Đã thanh toán', không sinh đơn mới
+*Phụ thuộc:* FHS_PAY_08
+*Hình thức:* Chạy tay",High,FHS-M05,manual
