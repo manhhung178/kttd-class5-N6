@@ -6,6 +6,9 @@ import sys
 
 import pytest
 from selenium import webdriver
+from selenium.webdriver.chrome.service import Service as ChromeService
+from selenium.webdriver.edge.service import Service as EdgeService
+from selenium.webdriver.firefox.service import Service as FirefoxService
 
 sys.path.insert(0, os.path.dirname(__file__))
 import config as cfg  # noqa: E402
@@ -14,20 +17,32 @@ from pages.fahasa import LoginPage  # noqa: E402
 RESULTS = {}
 
 
+def _service(cls):
+    """Nếu có FHS_DRIVER_PATH thì dùng driver tải tay, Selenium sẽ không gọi selenium-manager.exe."""
+    if cfg.DRIVER_PATH:
+        if not os.path.isfile(cfg.DRIVER_PATH):
+            pytest.exit(f"FHS_DRIVER_PATH không tồn tại: {cfg.DRIVER_PATH}", returncode=2)
+        return cls(executable_path=cfg.DRIVER_PATH)
+    return cls()
+
+
 def _make_driver():
     b = cfg.BROWSER.lower()
     if b == "firefox":
         opt = webdriver.FirefoxOptions()
         if cfg.HEADLESS:
             opt.add_argument("-headless")
-        drv = webdriver.Firefox(options=opt)
+        drv = webdriver.Firefox(options=opt, service=_service(FirefoxService))
     else:
         opt = webdriver.EdgeOptions() if b == "edge" else webdriver.ChromeOptions()
         if cfg.HEADLESS:
             opt.add_argument("--headless=new")
         opt.add_argument("--window-size=1366,900")
         opt.add_argument("--lang=vi-VN")
-        drv = webdriver.Edge(options=opt) if b == "edge" else webdriver.Chrome(options=opt)
+        if b == "edge":
+            drv = webdriver.Edge(options=opt, service=_service(EdgeService))
+        else:
+            drv = webdriver.Chrome(options=opt, service=_service(ChromeService))
     drv.set_page_load_timeout(60)
     return drv
 

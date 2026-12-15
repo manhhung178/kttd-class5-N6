@@ -26,6 +26,9 @@ USER = os.getenv("FHS_USER", "")
 PASSWORD = os.getenv("FHS_PASSWORD", "")
 
 BROWSER = os.getenv("FHS_BROWSER", "chrome")      # chrome | edge | firefox
+# Đường dẫn tới chromedriver.exe / msedgedriver.exe tải tay. Dùng khi Windows chặn selenium-manager.exe
+# (lỗi "WinError 4551: An Application Control policy has blocked this file").
+DRIVER_PATH = os.getenv("FHS_DRIVER_PATH", "")
 HEADLESS = os.getenv("FHS_HEADLESS", "0") == "1"  # web có chống bot: nên chạy có giao diện
 TIMEOUT = int(os.getenv("FHS_TIMEOUT", "15"))
 
